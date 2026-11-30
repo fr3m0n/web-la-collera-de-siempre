@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
   },
 
   whatsapp: {
-    numeroGrupo: "34600000000",              // Nº con prefijo de país (para mensajes directos)
+    numeroGrupo: "34608130772",              // Nº con prefijo de país (para mensajes directos)
     enlaceGrupo: "https://chat.whatsapp.com/TU_ENLACE_DEL_GRUPO", // o deja "" para usar solo el número
     saludoDefault: "Hola 👋 ¡Cuánto tiempo! Os echo de menos."
   },
@@ -191,7 +191,7 @@ window.SITE_CONFIG = {
     subtitulo: "Aquí es donde todo empieza: únete y forma parte de la historia.",
     descripcion: "Somos un grupo de amigos que llevamos {anios} años compartiendo risas, viajes, cenas y canciones. Si tú también eres uno de los nuestros, deja que te contemos cómo funciona esto.",
     email: "",
-    telefono: "+34 600 000 000",
+    telefono: "+34 608 130 772",
     direccion: "La esquina de siempre, Urb San Andres",
     mapaUrl: "",  // iframe de Google Maps o "" para ocultar
     redes: [

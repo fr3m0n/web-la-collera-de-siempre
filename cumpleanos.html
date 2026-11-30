@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cumpleaños del grupo — La collera de siempre</title>
+  <meta name="description" content="Sube la hoja de Excel con los cumpleaños de los amigos y felicita por WhatsApp con un solo clic.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+  <!-- Librería para leer hojas Excel (.xlsx) -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body data-pagina="cumpleanos">
+  <div id="nav"></div>
+
+  <main>
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">Nadie se queda sin felicitación</span>
+          <h2 class="titulo-seccion" data-cum-titulo></h2>
+          <p class="subtitulo-seccion" data-cum-sub></p>
+        </div>
+
+        <!-- HOY -->
+        <div class="cumple-panel" id="hoy-card" data-reveal></div>
+
+        <!-- SUBIR EXCEL (colapsable) -->
+        <div class="cumple-panel" data-reveal>
+          <div class="fila" style="justify-content:space-between;align-items:center">
+            <div>
+              <h3>1 · Lista de cumpleaños</h3>
+              <p id="resumen-lista" class="texto-suave">Cargando…</p>
+            </div>
+            <button class="btn btn-ghost" id="btnToggleUpload">Actualizar lista</button>
+          </div>
+          <div id="upload-box" class="oculto" style="margin-top:1rem">
+            <p>Formato Excel (.xlsx, .xls) o CSV con columnas: <code>nombre, dia, mes, año, telefono, nota</code></p>
+            <label class="subir-area" for="subirExcel">
+              <span id="ic-subir"></span>
+              <strong>Haz clic para elegir el archivo Excel</strong>
+              <small class="texto-suave">o arrastra el fichero aquí</small>
+            </label>
+            <input type="file" id="subirExcel" accept=".xlsx,.xls,.csv">
+            <div class="fila mt-2">
+              <button class="btn btn-ghost" id="btnPlantilla">Descargar plantilla CSV</button>
+              <button class="btn btn-ghost" id="btnBorrar">Borrar datos cargados</button>
+            </div>
+            <p class="estado" id="estado">Mostrando los datos de ejemplo de <code>config.js</code>.</p>
+            <p class="estado mono" id="cont-cumple"></p>
+          </div>
+        </div>
+
+        <!-- FILTROS + TABLA -->
+        <div class="cumple-panel" data-reveal>
+          <h3>2 · Calendario de cumpleaños</h3>
+          <div class="filtros">
+            <button data-filtro="hoy" class="activo">Hoy</button>
+            <button data-filtro="30">Próximos 30 días</button>
+            <button data-filtro="mes">Este mes</button>
+            <button data-filtro="todos">Todos</button>
+          </div>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr><th>Amigo</th><th>Cumpleaños</th><th>En</th><th>Felicitación (publicada)</th><th>WhatsApp</th></tr>
+              </thead>
+              <tbody id="tabla-cumple"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PRÓXIMOS -->
+        <div class="cumple-panel" data-reveal>
+          <h3>3 · Próximos 30 días</h3>
+          <ul class="avisos" id="lista-cumple"></ul>
+        </div>
+
+        <!-- SALUDO AL GRUPO -->
+        <div class="cumple-panel" data-reveal>
+          <h3>4 · Saludar al grupo desde aquí</h3>
+          <p>El mensaje se genera con los cumpleaños de hoy (o edítalo a tu gusto) y se abre en WhatsApp.</p>
+          <textarea class="mensaje-preview" id="texto-grupo" rows="4" aria-label="Mensaje al grupo"></textarea>
+          <button class="btn btn-whatsapp" id="btnSaludoGrupo">Enviar saludo al grupo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <div class="flotantes" id="flotantes"></div>
+
+  <script src="assets/js/config.js?v=35"></script>
+  <script src="assets/js/main.js?v=35"></script>
+  <script src="assets/js/cumpleanos.js?v=35"></script>
+  <script>
+    document.querySelector("[data-cum-titulo]").textContent = ATL.CFG.cumpleanos.titulo;
+    document.querySelector("[data-cum-sub]").textContent = ATL.CFG.cumpleanos.subtitulo;
+    document.getElementById("ic-subir").innerHTML = ATL.icono("subir");
+  </script>
+</body>
+</html>

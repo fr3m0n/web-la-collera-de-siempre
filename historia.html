@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra historia — La collera de siempre</title>
+  <meta name="description" content="La historia de nuestro grupo de amigos de toda la vida, capítulo a capítulo.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+</head>
+<body data-pagina="historia">
+  <div id="nav"></div>
+
+  <main>
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">Capítulo a capítulo</span>
+          <h2 class="titulo-seccion" data-hist-titulo></h2>
+          <p class="subtitulo-seccion" data-hist-sub></p>
+        </div>
+        <div class="timeline mt-3" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alt">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">Lo que nos define</span>
+          <h2 class="titulo-seccion">Nuestros valores</h2>
+        </div>
+        <div class="grid-tarjetas mt-2" id="valores"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <div class="flotantes" id="flotantes"></div>
+
+  <script src="assets/js/config.js?v=35"></script>
+  <script src="assets/js/main.js?v=35"></script>
+  <script>
+    const H = ATL.CFG.historia;
+    document.querySelector("[data-hist-titulo]").textContent = H.titulo;
+    document.querySelector("[data-hist-sub]").textContent = H.subtitulo;
+    document.getElementById("timeline").innerHTML = H.capitulos.map((c, i) => `
+      <div class="timeline-item" data-reveal style="transition-delay:${i * 0.06}s">
+        <span class="anio">${ATL.esc(c.anio)}</span>
+        <h3>${ATL.esc(c.titulo)}</h3>
+        <p>${ATL.esc(c.texto)}</p>
+      </div>`).join("");
+    document.getElementById("valores").innerHTML = H.valores.map((v, i) => `
+      <div class="tarjeta" data-reveal style="transition-delay:${i * 0.08}s">
+        <div class="ic">${ATL.icono("corazon")}</div>
+        <h3>${ATL.esc(v.titulo)}</h3>
+        <p>${ATL.esc(v.texto)}</p>
+      </div>`).join("");
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("visible")), { threshold: .12 });
+    document.querySelectorAll("[data-reveal]:not(.visible)").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

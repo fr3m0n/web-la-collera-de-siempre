@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra banda sonora — La collera de siempre</title>
+  <meta name="description" content="La música que acompañó nuestra amistad: playlist, vinilo y las canciones de cada época.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+</head>
+<body data-pagina="musica">
+  <div id="nav"></div>
+
+  <main>
+    <!-- HERO MÚSICA -->
+    <section class="seccion">
+      <div class="contenedor musica-hero">
+        <div class="vinilo-wrap" data-reveal>
+          <div class="vinilo" id="vinilo" title="Pulsa para escuchar la radio"></div>
+          <div class="tonearm" id="tonearm" aria-hidden="true"></div>
+        </div>
+        <p class="vinilo-hint" data-reveal>Pulsa el disco o el botón ▶ para escuchar la radio</p>
+        <div class="musica-info" data-reveal>
+          <h2 class="titulo-musica">Sección de música</h2>
+          <div class="player-bar">
+            <button class="icon-btn" id="btnAnt" aria-label="Anterior">‹</button>
+            <button class="icon-btn" id="btnPlay" aria-label="Reproducir">▶</button>
+            <button class="icon-btn" id="btnSig" aria-label="Siguiente">›</button>
+            <div class="pista" id="pista-actual"><strong>Elige una canción</strong><small>Nuestra playlist</small></div>
+            <div class="progreso"><i id="barra"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" id="marquee-musica" aria-hidden="true"></div>
+
+    <!-- DÉCADAS -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">Época por época</span>
+          <h2 class="titulo-seccion">La banda sonora de cada etapa</h2>
+        </div>
+        <div class="decadas" id="decadas"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <div class="flotantes" id="flotantes"></div>
+
+  <script src="assets/js/config.js?v=35"></script>
+  <script src="assets/js/main.js?v=35"></script>
+  <script src="assets/js/musica.js?v=35"></script>
+  <script>
+    // (título fijado en el HTML)
+  </script>
+</body>
+</html>

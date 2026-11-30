@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de recuerdos — La collera de siempre</title>
+  <meta name="description" content="Álbumes de fotos del grupo: los primeros años, las grandes reuniones y hoy.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+</head>
+<body data-pagina="galeria">
+  <div id="nav"></div>
+
+  <main>
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">Álbumes</span>
+          <h2 class="titulo-seccion" data-gal-titulo></h2>
+          <p class="subtitulo-seccion" data-gal-sub></p>
+        </div>
+        <div id="albumes"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <div class="flotantes" id="flotantes"></div>
+
+  <script src="assets/js/config.js?v=35"></script>
+  <script src="assets/js/main.js?v=35"></script>
+  <script>
+    const G = ATL.CFG.galeria;
+    document.querySelector("[data-gal-titulo]").textContent = G.titulo;
+    document.querySelector("[data-gal-sub]").textContent = G.subtitulo;
+
+    document.getElementById("albumes").innerHTML = G.albumes.map((a, ai) => `
+      <div class="album" data-reveal>
+        <div class="album-cab">
+          <h3>${ATL.esc(a.titulo)}</h3>
+          <p>${ATL.esc(a.descripcion)}</p>
+        </div>
+        <div class="grid-fotos">
+          ${a.fotos.map((f, fi) => `
+            <figure class="foto" data-reveal style="transition-delay:${fi * 0.05}s">
+              <img src="${f.src ? ATL.esc(f.src) : ATL.placeholder(f.titulo, ai + fi)}"
+                   alt="${ATL.esc(f.titulo)}" loading="lazy"
+                   onerror="this.onerror=null;this.src=ATL.placeholder('${ATL.esc(f.titulo).replace(/'/g, "")}',${ai + fi})">
+              <figcaption>${ATL.esc(f.titulo)}</figcaption>
+            </figure>`).join("")}
+        </div>
+      </div>`).join("");
+
+    // Lightbox
+    document.querySelectorAll(".foto img").forEach(img =>
+      img.addEventListener("click", () => ATL.abrirLightbox(img.currentSrc || img.src, img.alt)));
+
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("visible")), { threshold: .12 });
+    document.querySelectorAll("[data-reveal]:not(.visible)").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

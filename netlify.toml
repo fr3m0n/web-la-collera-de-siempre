@@ -1,0 +1,32 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/inicio"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/historia"
+  to = "/historia.html"
+  status = 200
+
+[[redirects]]
+  from = "/galeria"
+  to = "/galeria.html"
+  status = 200
+
+[[redirects]]
+  from = "/musica"
+  to = "/musica.html"
+  status = 200
+
+[[redirects]]
+  from = "/cumpleanos"
+  to = "/cumpleanos.html"
+  status = 200
+
+[[redirects]]
+  from = "/contacto"
+  to = "/contacto.html"
+  status = 200

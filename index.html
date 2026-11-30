@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La collera de siempre — Amigos de toda la vida</title>
+  <meta name="description" content="Un rincón para los amigos de toda la vida: historia, galería, música, cumpleaños y el grupo de WhatsApp.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+</head>
+<body data-pagina="inicio">
+  <div id="nav"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" style="background: linear-gradient(rgba(15,17,21,.55), rgba(15,17,21,.85)), url('images/lugar-de-encuentro.png') center/cover no-repeat;">
+      <span class="hero-anillos a1">✦</span>
+      <span class="hero-anillos a2">✦</span>
+      <div class="hero-inner">
+        <span class="etiqueta" data-scramble="Amistad eterna">Amistad eterna</span>
+        <h1 data-scramble="Amigos de
+toda la vida">Amigos de
+toda la vida</h1>
+        <p data-hero-sub></p>
+        <div class="hero-ctas">
+          <a class="btn btn-primario" href="historia.html">Conocer nuestra historia</a>
+          <a class="btn btn-outline" href="cumpleanos.html">Cumpleaños del grupo</a>
+        </div>
+        <div class="contador-amistad" data-contador-amistad></div>
+      </div>
+    </section>
+
+    <!-- BANNER DE CUMPLEAÑOS DE HOY -->
+    <section class="seccion seccion-alt" id="banner-cumple" style="display:none">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">¡Hoy es un día especial!</span>
+          <h2 class="titulo-seccion" id="banner-titulo"></h2>
+          <p class="subtitulo-seccion" id="banner-texto" style="font-style:italic"></p>
+          <div id="banner-acciones" class="fila" style="justify-content:center;margin-top:1rem"></div>
+        </div>
+      </div>
+    </section>
+      <div class="marquee-track">
+        <span>Amigos de toda la vida ✦ Risas compartidas ✦ Recuerdos eternos ✦ Siempre ahí ✦</span>
+        <span aria-hidden="true">Amigos de toda la vida ✦ Risas compartidas ✦ Recuerdos eternos ✦ Siempre ahí ✦</span>
+      </div>
+    </div>
+
+    <!-- TARJETAS -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">Lo que encontrarás</span>
+          <h2 class="titulo-seccion">Un lugar para <span style="color:var(--primario)">nuestra historia</span></h2>
+        </div>
+        <div class="grid-tarjetas mt-2" id="tarjetas"></div>
+      </div>
+    </section>
+
+    <!-- FRASE -->
+    <section class="seccion seccion-alt">
+      <div class="contenedor">
+        <div class="frase-destacada" data-reveal>
+          <blockquote data-frase></blockquote>
+          <cite data-autor></cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÓXIMOS CUMPLEAÑOS -->
+    <section class="seccion">
+      <div class="contenedor centrado" data-reveal>
+        <span class="etiqueta">No olvides</span>
+        <h2 class="titulo-seccion">Sus cumpleaños importan</h2>
+        <p class="subtitulo-seccion">Sube la hoja de Excel del grupo y felicita a cada amigo con un solo clic, directamente a su WhatsApp.</p>
+        <a class="btn btn-primario" href="cumpleanos.html">Ver cumpleaños</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <div class="flotantes" id="flotantes"></div>
+
+  <script src="assets/js/config.js?v=35"></script>
+  <script src="assets/js/main.js?v=35"></script>
+  <script>
+    // Textos de inicio desde la configuración
+    document.querySelector("[data-hero-sub]").textContent = ATL.CFG.sitio.tagline + ". " + ATL.CFG.inicio.subtitulo;
+    document.querySelector("[data-frase]").textContent = ATL.CFG.sitio.frase;
+    document.querySelector("[data-autor]").textContent = "— " + ATL.CFG.sitio.autorFrase;
+    document.getElementById("tarjetas").innerHTML = ATL.CFG.inicio.tarjetas.map((t, i) => `
+      <a class="tarjeta" href="${t.href}" data-reveal style="transition-delay:${i * 0.08}s">
+        <div class="ic">${ATL.icono(t.icono)}</div>
+        <h3>${ATL.esc(t.titulo)}</h3>
+        <p>${ATL.esc(t.texto)}</p>
+        <span class="ir">Entrar ${ATL.icono("flecha")}</span>
+      </a>`).join("");
+    // Re-observar revelados
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("visible")), { threshold: .12 });
+    document.querySelectorAll("[data-reveal]:not(.visible)").forEach(el => io.observe(el));
+
+    // Banner de cumpleaños de hoy
+    (function () {
+      const cfg = ATL.CFG.cumpleanos;
+      if (!cfg) return;
+      const felicitaciones = cfg.felicitaciones || [];
+      const gifs = cfg.gifs || [];
+      const clave = c => c.nombre + "|" + c.dia + "/" + c.mes;
+      let datos = [];
+      try { const g = JSON.parse(localStorage.getItem("atl_cumpleanos") || "null"); if (Array.isArray(g) && g.length) datos = g; } catch (_) {}
+      if (!datos.length) datos = cfg.datosEjemplo || [];
+      const ahora = new Date();
+      const hoy = ahora.getDate(), mes = ahora.getMonth() + 1;
+      const hoyLista = datos.filter(c => c.dia === hoy && c.mes === mes);
+      if (!hoyLista.length) return;
+      const felices = (function () { try { return JSON.parse(localStorage.getItem("atl_feliz") || "null") || {}; } catch (_) { return {}; } })();
+      const banner = document.getElementById("banner-cumple");
+      const nombres = hoyLista.map(c => c.nombre).join(", ");
+      document.getElementById("banner-titulo").textContent = "¡Hoy cumple años " + nombres + "!";
+      // mostrar la felicitación del primero (o de todos)
+      const fel = hoyLista.map(c => {
+        const k = clave(c);
+        let idx = felices[k];
+        if (typeof idx !== "number" || idx >= felicitaciones.length) { idx = felicitaciones.length ? Math.floor(Math.random() * felicitaciones.length) : 0; felices[k] = idx; }
+        return felicitaciones[idx].replace(/\{nombre\}/g, c.nombre);
+      }).join("  ✦  ");
+      document.getElementById("banner-texto").textContent = fel;
+      // botones de WhatsApp + GIF
+      const acciones = document.getElementById("banner-acciones");
+      acciones.innerHTML = hoyLista.map(c => {
+        const dest = c.telefono || ATL.CFG.whatsapp.numeroGrupo;
+        const k = clave(c);
+        const idx = felices[k];
+        const texto = (felicitaciones[idx] || "¡Feliz cumpleaños, {nombre}!").replace(/\{nombre\}/g, c.nombre);
+        const gif = gifs.length ? gifs[Math.floor(Math.random() * gifs.length)] : "";
+        const msg = gif ? texto + "\n\n" + gif : texto;
+        return (gif ? `<img src="${ATL.esc(gif)}" alt="GIF de cumpleaños" class="fel-gif fel-gif-grande" style="margin:0 auto 1rem">` : "") +
+               `<a class="btn btn-whatsapp" href="${ATL.waLink(dest, msg)}" target="_blank" rel="noopener">${ATL.iconoWA()} Felicitar a ${ATL.esc(c.nombre)}</a>`;
+      }).join("");
+      try { localStorage.setItem("atl_feliz", JSON.stringify(felices)); } catch (_) {}
+      banner.style.display = "";
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Sustituye este archivo por tus fotos.
+# Recomendado: carpeta images/foto-1.jpg, images/foto-2.jpg …
+# Y luego pon las rutas en assets/js/config.js → galeria.albumes[].fotos[].src

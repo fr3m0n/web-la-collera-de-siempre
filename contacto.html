@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El grupo — La collera de siempre</title>
+  <meta name="description" content="Únete al grupo de WhatsApp de los amigos de toda la vida y envía un saludo desde la web.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+</head>
+<body data-pagina="contacto">
+  <div id="nav"></div>
+
+  <main>
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="centrado" data-reveal>
+          <span class="etiqueta">Bienvenido a casa</span>
+          <h2 class="titulo-seccion" data-con-titulo></h2>
+          <p class="subtitulo-seccion" data-con-sub></p>
+        </div>
+
+        <div class="grid-tarjetas" data-reveal>
+          <div class="tarjeta">
+            <div class="ic" id="ic-wa"></div>
+            <h3>Grupo de WhatsApp</h3>
+            <p>El corazón de todo: canciones, fotos, planes y los cumpleaños.</p>
+            <a class="btn btn-whatsapp btn-bloque" id="btnGrupo" href="#" target="_blank" rel="noopener">Unirme al grupo</a>
+          </div>
+          <div class="tarjeta">
+            <div class="ic" id="ic-msg"></div>
+            <h3>Escríbenos</h3>
+            <p>¿Prefieres un mensaje privado? Te abrimos WhatsApp con un saludo listo.</p>
+            <a class="btn btn-outline btn-bloque" id="btnDirecto" href="#" target="_blank" rel="noopener">Enviar saludo</a>
+          </div>
+        </div>
+
+        <!-- FORMULARIO DE SALUDO -->
+        <div class="cumple-panel mt-3" data-reveal>
+          <h3>Envía un saludo desde la página</h3>
+          <p>Tu mensaje se abrirá en WhatsApp con tu nombre incluido.</p>
+          <form class="formulario" id="formSaludo">
+            <div class="campo">
+              <label for="tuNombre">Tu nombre</label>
+              <input type="text" id="tuNombre" required placeholder="Cómo te llamas">
+            </div>
+            <div class="campo">
+              <label for="tuMensaje">Mensaje</label>
+              <textarea id="tuMensaje" rows="4" required placeholder="Escribe lo que quieras contar al grupo…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-whatsapp">Enviar por WhatsApp</button>
+          </form>
+          <p class="estado" id="estadoSaludo">Al pulsar “Enviar” se abrirá WhatsApp con el mensaje listo para enviar.</p>
+        </div>
+
+        <!-- NUESTRO LUGAR -->
+        <div class="cumple-panel mt-3" data-reveal>
+          <h3>Nuestro lugar de encuentro</h3>
+          <p>Donde siempre nos reunimos.</p>
+          <img src="images/lugar-de-encuentro.png" alt="Nuestro lugar de encuentro" style="width:100%;border-radius:var(--radio);margin-top:1rem;border:1px solid var(--linea)" loading="lazy">
+        </div>
+
+        <!-- DATOS DE CONTACTO -->
+        <div class="cumple-panel mt-3" data-reveal>
+          <h3>Datos del grupo</h3>
+          <div class="tarjeta-contacto" id="datos-contacto"></div>
+          <div id="mapa-wrap"></div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <div class="flotantes" id="flotantes"></div>
+
+  <script src="assets/js/config.js?v=35"></script>
+  <script src="assets/js/main.js?v=35"></script>
+  <script>
+    const C = ATL.CFG.contacto, W = ATL.CFG.whatsapp;
+    document.querySelector("[data-con-titulo]").textContent = C.titulo;
+    document.querySelector("[data-con-sub]").textContent = C.subtitulo;
+    document.getElementById("ic-wa").innerHTML = ATL.iconoWA();
+    document.getElementById("ic-msg").innerHTML = ATL.icono("correo");
+
+    const grupo = W.enlaceGrupo || ATL.waLink(W.numeroGrupo, W.saludoDefault);
+    document.getElementById("btnGrupo").href = grupo;
+    document.getElementById("btnDirecto").href = ATL.waLink(W.numeroGrupo, W.saludoDefault);
+
+    // Formulario de saludo
+    document.getElementById("formSaludo").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = document.getElementById("tuNombre").value.trim();
+      const m = document.getElementById("tuMensaje").value.trim();
+      if (!n || !m) return;
+      window.open(ATL.waLink(W.numeroGrupo, `Hola, soy ${n}. ${m}`), "_blank");
+    });
+
+    // Datos de contacto (solo los que existan)
+    const items = [];
+    if (C.email) items.push(`<div class="contacto-item"><div class="ic">${ATL.icono("correo")}</div><div><small>Email</small><a href="mailto:${C.email}">${C.email}</a></div></div>`);
+    if (C.telefono) items.push(`<div class="contacto-item"><div class="ic">${ATL.icono("telefono")}</div><div><small>Teléfono</small><a href="tel:${C.telefono.replace(/\s/g, "")}">${C.telefono}</a></div></div>`);
+    if (C.direccion) items.push(`<div class="contacto-item"><div class="ic">${ATL.icono("pin")}</div><div><small>Dirección</small><span>${ATL.esc(C.direccion)}</span></div></div>`);
+    document.getElementById("datos-contacto").innerHTML = items.join("");
+
+    if (C.mapaUrl) {
+      document.getElementById("mapa-wrap").innerHTML =
+        `<div class="mapa"><iframe src="${ATL.esc(C.mapaUrl)}" loading="lazy" title="Mapa de ubicación" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`;
+    }
+  </script>
+</body>
+</html>
